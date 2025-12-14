@@ -1,0 +1,16 @@
+# Node modules
+node_modules
+
+# Next.js build output
+.next
+out
+build
+
+# Lock files
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Generated / compiled
+coverage
+dist
