@@ -1,5 +1,80 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Development Setup
+
+This project uses ESLint, Prettier, and Husky for code quality and formatting.
+
+### Adding ESLint
+
+1. Install ESLint and related packages:
+
+   ```bash
+   npm install --save-dev eslint @typescript-eslint/eslint-plugin @typescript-eslint/parser eslint-config-next eslint-config-prettier eslint-plugin-prettier eslint-plugin-simple-import-sort
+   ```
+
+2. Create `eslint.config.mjs` with your configuration (see existing file for reference).
+
+3. Add scripts to `package.json`:
+   ```json
+   "lint": "eslint . --max-warnings=0",
+   "lint:fix": "eslint . --fix"
+   ```
+
+### Adding Prettier
+
+1. Install Prettier:
+
+   ```bash
+   npm install --save-dev prettier
+   ```
+
+2. Create `prettier.config.js` with your formatting rules (see existing file for reference).
+
+3. Add format script to `package.json`:
+   ```json
+   "format": "prettier --write ."
+   ```
+
+### Adding Husky and lint-staged
+
+1. Install Husky and lint-staged:
+
+   ```bash
+   npm install --save-dev husky lint-staged
+   ```
+
+2. Initialize Husky:
+
+   ```bash
+   npx husky init
+   ```
+
+3. Add prepare script to `package.json`:
+
+   ```json
+   "prepare": "husky"
+   ```
+
+4. Configure lint-staged in `package.json`:
+
+   ```json
+   "lint-staged": {
+     "*.{js,jsx,ts,tsx}": [
+       "prettier --write",
+       "eslint --fix --max-warnings=0"
+     ],
+     "*.{md,css,scss}": [
+       "prettier --write"
+     ]
+   }
+   ```
+
+5. Create pre-commit hook by running:
+   ```bash
+   echo "npx lint-staged" > .husky/pre-commit
+   chmod +x .husky/pre-commit
+   ```
+
 ## Getting Started
 
 First, run the development server:
